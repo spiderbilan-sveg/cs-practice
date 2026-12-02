@@ -4,29 +4,30 @@ def make_table(rows, columns):
     return np.arange(rows*columns).reshape(rows,columns).tolist()
 
 def rectangle(matrix, row_start, row_stop, column_start, column_stop):
-    return matrix[row_start:row_stop+1, column_start:column_stop+1].tolist()
+    return np.array(matrix)[row_start:row_stop, column_start:column_stop].tolist()
 
 def replace_rectangle(matrix, row_start, row_stop, column_start, column_stop, value):
-    motrix = matrix.copy
+    motrix = np.array(matrix).copy
     motrix[row_start:row_stop + 1, column_start:column_stop + 1] = value
     return motrix.tolist()
 
 def matrix_vector_product(matrix, vector):
-    return matrix @ vector.tolist()
+    return (np.array(matrix) @ np.array(vector)).tolist()
 
 def matrix_multiply(left, right):
-    return left @ right.tolist()
+    return (np.array(left) @ np.array(right)).tolist()
 
 def transpose_matrix(matrix):
-    return matrix.T.tolist()
+    return np.array(matrix).T.tolist()
 
 def solve_system(matrix, vector):
-    x = np.linalg.solve(matrix, vector)
-    return round(x, 6).tolist()
+    x = np.linalg.solve(np.array(matrix), np.array(vector))
+    return np.round(x, 6).tolist()
 
 def tensor_channel_mean(tensor):
-    return tensor.mean(axis=-1).tolist()
+    return np.array(tensor).mean(axis=-1).tolist()
 
 def point_distance(first, second):
-    return round(np.linalg.norm(first - second), 6).tolist()
+    res = np.linalg.norm(np.array(first) - np.array(second))
+    return np.round(res, 6).tolist()
 
