@@ -8,7 +8,7 @@ def rectangle(matrix, row_start, row_stop, column_start, column_stop):
 
 def replace_rectangle(matrix, row_start, row_stop, column_start, column_stop, value):
     motrix = np.array(matrix).copy
-    motrix[row_start:row_stop + 1, column_start:column_stop + 1] = value
+    motrix[row_start:row_stop + 1, column_start:column_stop + 1] = [value]
     return motrix.tolist()
 
 def matrix_vector_product(matrix, vector):
